@@ -1,0 +1,12 @@
+---
+- name: install chrony
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: pin pool to nearest region
+  ansible.builtin.lineinfile:
+    path: /etc/chrony/chrony.conf
+    regexp: '^pool'
+    line: "pool {{ chrony_pool | default('2.debian.pool.ntp.org') }} iburst"
+  notify: restart chrony
