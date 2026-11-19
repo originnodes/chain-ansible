@@ -20,3 +20,6 @@
 - name: enable ufw
   community.general.ufw:
     state: enabled
+
+- name: time sync
+  ansible.builtin.include_tasks: chrony.yml
