@@ -1,0 +1,6 @@
+---
+- name: base host hardening
+  hosts: validators
+  become: true
+  roles:
+    - base

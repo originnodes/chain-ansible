@@ -1,0 +1,13 @@
+[Unit]
+Description={{ chain }} validator
+After=network-online.target
+
+[Service]
+User=node
+ExecStart=/opt/{{ chain }}/bin/node --base-path /var/lib/{{ chain }} --listen-addr /ip4/0.0.0.0/tcp/30333
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

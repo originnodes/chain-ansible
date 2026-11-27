@@ -1,0 +1,22 @@
+---
+- name: packages and firewall
+  ansible.builtin.apt:
+    name: [ufw, chrony, unattended-upgrades]
+    state: present
+    update_cache: true
+
+- name: default deny inbound
+  community.general.ufw:
+    policy: deny
+    direction: incoming
+
+- name: allow ssh and p2p
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop: [22, 30333]
+
+- name: enable ufw
+  community.general.ufw:
+    state: enabled
